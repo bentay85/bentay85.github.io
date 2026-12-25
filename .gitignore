@@ -1,5 +1,7 @@
-# Agent instructions file (kept local, not published)
+# Agent instructions and local settings (kept local, not published)
 AGENTS.md
+CLAUDE.md
+.claude/
 
 # --- Local Jekyll build artifacts (GitHub Pages builds on its own) ---
 _site/
@@ -15,3 +17,10 @@ logs/
 # not be committed (committing them can override the default versions).
 Gemfile
 Gemfile.lock
+
+# --- Local-only working files (not part of the website) ---
+.venv/
+_tools/
+_preview/
+_image-originals/
+image-prompts.txt
