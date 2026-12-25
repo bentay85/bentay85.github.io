@@ -62,13 +62,88 @@ A screen that runs all day has to cope with a bad connection. If a service stops
 
 I used Python with PySide6, a toolkit for making desktop apps. You could also build yours as a web page and open it full screen in a browser.
 
-Whichever you choose, start with one card. A single request shows how simple the weather data is to read:
+Whichever you choose, start with one card, get it working, then move on to the next. These three snippets show how to collect the information. They are shortened from my own code and use the `requests` package.
 
-```bash
-curl https://api-open.data.gov.sg/v2/real-time/api/air-temperature
+### Weather from the nearest station
+
+This needs no key, so it's a good first test. Replace the coordinates with your own. The ones here are for the middle of Singapore.
+
+```python
+import math
+import requests
+
+HERE = (1.3521, 103.8198)  # your latitude and longitude
+URL = "https://api-open.data.gov.sg/v2/real-time/api/air-temperature"
+
+data = requests.get(URL, timeout=10).json()["data"]
+readings = {r["stationId"]: r["value"] for r in data["readings"][-1]["data"]}
+
+def distance(station):
+    place = station["location"]
+    return math.dist(HERE, (place["latitude"], place["longitude"]))
+
+# Skip any station that isn't reporting, then pick the closest one.
+working = [s for s in data["stations"] if readings.get(s["id"]) is not None]
+nearest = min(working, key=distance)
+print(f"{readings[nearest['id']]}° at {nearest['name']}")
 ```
 
-It returns a list of weather stations and their latest temperatures. Pick the station closest to you, show the number, then move on to the next card.
+For rainfall, change `air-temperature` to `rainfall` in the address. The rest stays the same.
+
+### Minutes until the next bus
+
+LTA sends the time each bus should arrive, so the program works out the minutes itself. Use your own key, stop code and service number.
+
+```python
+from datetime import datetime, timezone
+import requests
+
+KEY = "your LTA DataMall key"
+URL = "https://datamall2.mytransport.sg/ltaodataservice/v3/BusArrival"
+
+reply = requests.get(
+    URL,
+    params={"BusStopCode": "83139", "ServiceNo": "15"},
+    headers={"AccountKey": KEY},
+    timeout=10,
+).json()
+
+for service in reply.get("Services", []):
+    for slot in ("NextBus", "NextBus2", "NextBus3"):
+        arrival = service.get(slot, {}).get("EstimatedArrival")
+        if arrival:  # blank when no more buses are due
+            wait = datetime.fromisoformat(arrival) - datetime.now(timezone.utc)
+            print(max(0, int(wait.total_seconds() // 60)), "min")
+```
+
+### Train alerts
+
+Train alerts take two requests. The first returns a download link that expires after 15 minutes, and the second fetches the file. Ask for a new link every time.
+
+The file uses a transport format called GTFS Realtime, so you also need the `gtfs-realtime-bindings` package to read it.
+
+```python
+import requests
+from google.transit import gtfs_realtime_pb2
+
+KEY = "your LTA DataMall key"
+URL = "https://datamall2.mytransport.sg/ltaodataservice/GTFSRealTimeTrainServiceAlerts"
+
+reply = requests.get(URL, headers={"AccountKey": KEY}, timeout=10).json()
+link = reply["value"][0]["link"]
+
+feed = gtfs_realtime_pb2.FeedMessage()
+feed.ParseFromString(requests.get(link, timeout=10).content)
+
+alerts = [e.alert for e in feed.entity if e.HasField("alert")]
+if not alerts:
+    print("All train services normal")
+for alert in alerts:
+    for text in alert.header_text.translation:
+        print(text.text)
+```
+
+> **Note:** Real services fail now and then. In the finished dashboard, wrap each request so that an error keeps the last good result on the screen instead of stopping the program.
 
 ## Step 4: Keep the screen on
 
