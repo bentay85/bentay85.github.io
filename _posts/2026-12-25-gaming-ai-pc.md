@@ -1,0 +1,118 @@
+---
+title: "One PC for Flat Gaming, VR and Local AI"
+description: "The parts in the PC I use for flat games, VR and local AI, with what each one cost and when I bought it."
+pillar: homelab
+cover_alt: "The inside of my gaming and AI desktop PC"
+---
+
+# One PC for Flat Gaming, VR and Local AI
+
+Playing games on a monitor, streaming them to a VR headset and running AI models at home sounds like a job for three expensive machines. I do all of it on one mid-range desktop, which I upgraded a few parts at a time.
+
+This post lists every part, what it cost and why it matters for each job. You can use it to plan a similar PC, or to decide which upgrade to buy first.
+
+## What you need
+
+These are the parts in my PC:
+
+- **Processor (CPU):** AMD Ryzen 7 5700X, with 8 cores.
+- **CPU cooler:** Thermalright Assassin X 120 Refined SE.
+- **Motherboard:** MSI PRO B550M-P WIFI6E.
+- **Memory (RAM):** 64 GB Corsair Vengeance LPX DDR4 at 3200 MHz, as two 32 GB sticks.
+- **Graphics card (GPU):** Zotac Gaming GeForce RTX 4060 Ti with 16 GB of memory.
+- **Main storage:** 1 TB Crucial P3 Plus NVMe SSD.
+- **Second storage:** 512 GB Transcend Gen 3 NVMe SSD.
+- **Wireless:** MSI Herald-BE Wi-Fi 7 adapter.
+- **Power supply:** Corsair RM750e, rated at 750 W.
+- **Case:** SilverStone PS15, kept from a budget gaming PC I had in 2019.
+- **Fans:** two Arctic P12 at the front and one Arctic P12 Pro at the back.
+- **Monitor:** AOC Q27G2SG4B+, a 27-inch QHD (2560 x 1440) screen.
+
+## How it works
+
+The three jobs lean on different parts of the PC:
+
+| Job | What matters most |
+| --- | --- |
+| Flat games | The graphics card, which draws the picture |
+| Wireless VR | The graphics card, plus a fast and steady connection to the headset |
+| Local AI | Graphics memory first, then system RAM |
+
+*Graphics memory*, or VRAM, is the memory built into the graphics card. An AI model runs fastest when it fits in there. If it doesn't fit, some software can place the rest in the PC's ordinary RAM, which is slower but much roomier.
+
+That is why the 16 GB graphics card and the 64 GB of RAM are the two parts that matter most here. Games alone would need less of both.
+
+## What it cost
+
+I live in Singapore, so prices are in Singapore dollars (SGD), with US dollars (USD) in brackets. I used one rate throughout, S$1 = US$0.77 from December 2026, and rounded the USD figures.
+
+### Parts with a receipt
+
+These are the prices I paid:
+
+| Part | Bought | Price |
+| --- | --- | ---: |
+| RTX 4060 Ti 16 GB | January 2024 | S$655.34 (US$505) |
+| 64 GB DDR4 RAM | January 2025 | S$134.80 (US$104) |
+| CPU cooler | January 2025 | S$28.00 (US$22) |
+| 1 TB Crucial P3 Plus | April 2025 | S$74.83 (US$58) |
+| Ryzen 7 5700X, motherboard and power supply, as a bundle | August 2026 | S$534.00 (US$411) |
+| **Subtotal** | | **S$1,426.97 (US$1,099)** |
+
+### Parts without a receipt
+
+These are estimates from Singapore online listings I looked up in December 2026, not what I paid. Some of those listings are older:
+
+| Part | Estimated price |
+| --- | ---: |
+| MSI Herald-BE Wi-Fi 7 adapter | S$89 (US$69) |
+| 512 GB Transcend Gen 3 SSD | S$106 (US$82) |
+| SilverStone PS15 case | S$89 (US$69) |
+| Two Arctic P12 fans | S$16 (US$12) |
+| Arctic P12 Pro fan | S$18 (US$14) |
+| AOC 27-inch QHD monitor, based on the similar Q27G2S | S$399 (US$307) |
+| **Subtotal** | **S$717 (US$552)** |
+
+That makes about **S$1,745 (US$1,344)** for the PC, or **S$2,144 (US$1,651)** with the monitor. The VR headset is extra.
+
+> **Warning:** Check memory prices before you copy this build. I paid S$134.80 (US$104) for my RAM in January 2025. In December 2026, I found the same kind of kit, new and sealed, listed at S$588 (US$453).
+
+## Why these parts
+
+### Graphics card: memory over speed
+
+The RTX 4060 Ti came in 8 GB and 16 GB versions. For local AI, the 16 GB is the whole point, because it decides which models you can run comfortably.
+
+### RAM: room for bigger models
+
+With 64 GB, I can run a model far too big for the graphics card alone. One of them [uses 59.5 GB of RAM with a 256K context window]({{ '/2026/11/13/strata-memory.html' | relative_url }}), so there is very little to spare.
+
+### Processor and motherboard: keep what works
+
+The Ryzen 7 5700X uses AMD's older AM4 socket, which works with DDR4 memory. Choosing it in 2026 meant I could keep the RAM and cooler I had already bought. A newer AM5 board would have needed DDR5 memory.
+
+### Power supply: ready for the next card
+
+Zotac recommends a 500 W power supply for the RTX 4060 Ti, so 750 W is more than I need today. I chose it to leave room for a graphics card upgrade.
+
+### Case and fans: simple airflow
+
+The two front fans pull cool air in, and the one at the back pushes warm air out. The front pair is daisy-chained, which means one fan plugs into the other, so both need only one connector on the motherboard.
+
+## What I use it for
+
+- **Flat games:** mostly RPGs and cinematic adventures, along with long-running online games such as World of Warcraft and Elder Scrolls Online.
+- **VR:** PC games streamed wirelessly to a Quest 3 with Virtual Desktop. I also wrote about [setting up a dedicated VR router]({{ '/2026/03/29/vr-network.html' | relative_url }}).
+- **Local AI:** a [coding agent that runs on my own hardware]({{ '/2026/11/13/strata-opencode.html' | relative_url }}), and a workflow that [turns a picture into a 3D model]({{ '/2026/12/25/image-to-3d-workflow.html' | relative_url }}). One full run of that takes just under five minutes.
+
+## The result
+
+One PC covers all three hobbies, and spreading the purchases over several years kept each bill manageable. If you already have a desktop and want to try local AI, look at the graphics card's memory first, then the RAM.
+
+There are a few limits to know about:
+
+- **It does one heavy job at a time.** A large AI model fills nearly all the memory, so I have to close it before doing anything else demanding.
+- **AM4 is an older platform.** A big processor upgrade later would mean a new motherboard and new RAM.
+- **The total is a guide.** About a third of it is estimated, and prices move.
+
+**Next:** To see what this hardware can do, [set up a local coding agent with Strata and OpenCode]({{ '/2026/11/13/strata-opencode.html' | relative_url }}).
