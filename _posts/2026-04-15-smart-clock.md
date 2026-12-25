@@ -1,5 +1,8 @@
 ---
 title: "Getting a Smart Clock to Turn on My TV"
+description: "Using an infrared smart clock and Python to switch the TV on and off with the PC."
+pillar: bench
+cover_alt: "Illustration of a desk clock sending an infrared beam to a television"
 ---
 # Getting a Smart Clock to Turn on My TV  
 If you’ve ever repurposed an old living room TV to act as a computer monitor, you know the struggle: it doesn't behave like a dedicated monitor. When you power on your PC, the TV stays off, and when you shut down, the TV stays on until you manually turn it off.

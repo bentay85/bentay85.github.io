@@ -1,5 +1,8 @@
 ---
 title: "Strata + OpenCode: A Local Coding Agent On A 4060 Ti"
+description: "Replacing the cloud model behind a coding agent with one that runs on a 16 GB GPU."
+pillar: prompt
+cover_alt: "Illustration of a graphics card powering a code window"
 ---
 # Strata + OpenCode: A Local Coding Agent On A 4060 Ti
 

@@ -1,5 +1,8 @@
 ---
 title: "Enabling a Language Model to Search the Internet"
+description: "A small MCP server that lets a local language model look things up with Google Search."
+pillar: prompt
+cover_alt: "Illustration of a magnifying glass connected to a small computer chip"
 ---
 
 # Enabling a Language Model to Search the Internet  

@@ -1,5 +1,8 @@
 ---
 title: "Setting Up a Dedicated Router for Quest 2 via Internet Connection Sharing (ICS)"
+description: "Sharing a PC’s Wi-Fi with a dedicated VR router over Ethernet, for wireless PC VR."
+pillar: play
+cover_alt: "Illustration of a router beaming a signal to a VR headset"
 ---
 
 # Setting Up a Dedicated Router for Quest 2 via Internet Connection Sharing (ICS)  

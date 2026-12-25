@@ -1,5 +1,8 @@
 ---
 title: "Coloured 3D Print from an Image"
+description: "From a single image to a textured, multi-colour 3D print, with far less manual painting."
+pillar: print
+cover_alt: "Illustration of a flat picture turning into a colourful 3D printed figure"
 ---
 
 # Coloured 3D Print from an Image  

@@ -1,5 +1,8 @@
 ---
 title: "Turning On The Lights And Fan From My Phone's Homescreen"
+description: "One-tap homescreen icons that control the room lights and fan, with no PC involved."
+pillar: bench
+cover_alt: "Illustration of a phone controlling a lamp and a standing fan"
 ---
 # Turning On The Lights And Fan From My Phone's Homescreen
 
@@ -43,7 +46,7 @@ In WinSCP, choose SFTP, enter that username, the phone's IP and port **8022** (T
 
 Two sets of credentials are needed, one per device:
 
-*   **Smart IR blaster**: the device ID, local key and IP address for tinytuya. The whole Tuya IoT Platform + `python -m tinytuya wizard` process to retrieve these is covered in my smart clock post: [link](https://bentay85.github.io/2026-04-15/smart-clock.html). I reused the same values from `devices.json` on the PC.
+*   **Smart IR blaster**: the device ID, local key and IP address for tinytuya. The whole Tuya IoT Platform + `python -m tinytuya wizard` process to retrieve these is covered in my smart clock post: [link](https://bentay85.github.io/2026/04/15/smart-clock.html). I reused the same values from `devices.json` on the PC.
 *   **Xiaomi fan**: python-miio authenticates with a per-device *token*. I extracted mine with [Xiaomi-cloud-tokens-extractor](https://github.com/PiotrMachowski/Xiaomi-cloud-tokens-extractor) by logging in with my Xiaomi account.
 
 Both secrets go in a `config.toml` next to the script, never in the code:

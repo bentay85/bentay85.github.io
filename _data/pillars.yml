@@ -1,0 +1,22 @@
+# The site's sections, in display order. A post joins one with
+# `pillar: <id>` in its front matter. (Not `categories`: that would
+# change the post's URL.) `main: true` gives it a card on the home page.
+- id: print
+  name: Print
+  topic: 3D printing
+  main: true
+  blurb: Useful parts, full-colour figures and the workflows that make them.
+- id: prompt
+  name: Prompt
+  topic: Local AI on a budget
+  main: true
+  blurb: Language models, voice agents and image generation on one consumer GPU.
+- id: play
+  name: Play
+  topic: Flat and VR gaming
+  main: true
+  blurb: Story-driven games on the flat screen, and roomscale worlds in VR.
+- id: bench
+  name: Also on the bench
+  topic: Home tech
+  main: false

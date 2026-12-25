@@ -1,5 +1,8 @@
 ---
 title: "Tiered Storage Pool for Old 2.5 Inch Drives"
+description: "Combining an old SSD and two salvaged hard drives into one fast volume, in a 3D printed enclosure."
+pillar: bench
+cover_alt: "Illustration of three small drives stacked in an orange enclosure"
 ---
 # Tiered Storage Pool for Old 2.5 Inch Drives
 
