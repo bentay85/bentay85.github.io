@@ -1,0 +1,29 @@
+---
+layout: default
+title: "Print Prompt Play"
+---
+<div class="wrap">
+<div class="hero">
+<div>
+<h1><span class="pillar-print">Print.</span> <span class="pillar-prompt">Prompt.</span> <span class="pillar-play">Play.</span></h1>
+<p>{{ site.description }}</p>
+</div>
+{% include image.html name="hero" alt="Illustration of a desk with a 3D printer, a glowing graphics card, a VR headset and a game controller" eager=true sizes="(min-width: 700px) 670px, calc(100vw - 40px)" %}
+</div>
+
+<ul class="pillar-cards">
+{% for pillar in site.data.pillars %}{% assign card = 'card-' | append: pillar.id %}
+<li class="pillar-{{ pillar.id }}"><a class="card" href="{{ '/' | append: pillar.id | append: '/' | relative_url }}">{% include image.html name=card alt="" sizes="(min-width: 960px) 275px, 50vw" %}<span class="card-body"><span class="card-title">{{ pillar.name }}</span><span>{{ pillar.topic }}</span><span class="card-text">{{ pillar.blurb }}</span></span></a></li>
+{% endfor %}
+</ul>
+
+<section class="home-section">
+<h2>Latest posts</h2>
+{% include post-cards.html posts=site.posts limit=6 %}
+</section>
+
+<section class="home-section about">
+<h2>About this site</h2>
+<p>Print Prompt Play is where I log the builds, runbooks, and fixes from my three hobbies, and from the homelab that ties them together. The common thread through everything I build is doing it locally, on my own hardware: running AI models on my own GPU instead of the cloud, streaming games around my own network, and printing the parts that hold it all together. When I work out how to make something and nobody has written it down, I write down the exact steps myself, so the next build is reproducible and anyone who hits the same wall can skip straight past it.</p>
+</section>
+</div>

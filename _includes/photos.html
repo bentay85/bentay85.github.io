@@ -3,7 +3,7 @@
 {%- capture shot_html -%}
 {%- for shot in shots -%}
 {%- if site.data.images[shot.name] -%}
-{%- include image.html name=shot.name alt=shot.alt caption=shot.caption figure=true sizes="(min-width: 700px) 300px, calc(100vw - 54px)" -%}
+{%- include image.html name=shot.name alt=shot.alt caption=shot.caption figure=true sizes="(min-width: 700px) 373px, calc(100vw - 40px)" -%}
 {%- endif -%}
 {%- endfor -%}
 {%- endcapture -%}

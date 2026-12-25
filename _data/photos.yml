@@ -1,4 +1,4 @@
-# Real photos shown on the home page under their pillar. An entry stays
+# Real photos shown on the page of their pillar. An entry stays
 # hidden until the image called `name` exists in assets/img/.
 - name: photo-trace-e
   pillar: print

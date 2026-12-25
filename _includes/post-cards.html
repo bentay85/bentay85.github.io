@@ -1,10 +1,11 @@
-{%- comment -%} Cards for every post in one pillar: include post-cards.html pillar="print" {%- endcomment -%}
-{%- assign cards = site.posts | where: "pillar", include.pillar -%}
+{%- comment -%} A card for each post in a list: include post-cards.html posts=some_posts limit=6 {%- endcomment -%}
+{%- assign card_limit = include.limit | default: 100 -%}
 <ul class="post-cards">
-{%- for post in cards -%}
+{%- for post in include.posts limit: card_limit -%}
 {%- assign cover = 'cover-' | append: post.slug -%}
-<li class="pillar-{{ include.pillar }}"><a href="{{ post.url | relative_url }}">
-{%- include image.html name=cover alt="" sizes="(min-width: 700px) 300px, calc(100vw - 54px)" -%}
-<span class="card-body"><span class="card-title">{{ post.title | escape }}</span><span class="card-text">{{ post.description | escape }}</span><time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: '%-d %b %Y' }}</time></span></a></li>
+{%- assign post_pillar = site.data.pillars | where: "id", post.pillar | first -%}
+<li class="pillar-{{ post.pillar }}"><a class="card" href="{{ post.url | relative_url }}">
+{%- if site.data.images[cover] -%}{%- include image.html name=cover alt="" sizes="(min-width: 700px) 373px, calc(100vw - 40px)" -%}{%- else -%}{%- assign section_art = 'card-' | append: post.pillar -%}<span class="card-blank">{%- include image.html name=section_art alt="" sizes="(min-width: 700px) 373px, calc(100vw - 40px)" -%}</span>{%- endif -%}
+<span class="card-body"><span class="card-title">{{ post.title | escape }}</span><span class="card-text">{{ post.description | escape }}</span><span class="card-meta"><b>{{ post_pillar.name }}</b> &middot; <time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: '%-d %b %Y' }}</time></span></span></a></li>
 {%- endfor -%}
 </ul>

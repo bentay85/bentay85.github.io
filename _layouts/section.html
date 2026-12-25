@@ -1,0 +1,23 @@
+---
+layout: default
+---
+{% assign pillar = site.data.pillars | where: "id", page.pillar | first %}
+{% assign card = 'card-' | append: page.pillar %}
+{% assign posts = site.posts | where: "pillar", page.pillar %}
+<div class="wrap pillar-{{ page.pillar }}">
+  <header class="section-head">
+    <div>
+      <h1>{{ pillar.name }}</h1>
+      <p>{{ pillar.topic }}</p>
+    </div>
+    {% include image.html name=card alt="" eager=true sizes="(min-width: 700px) 568px, calc(100vw - 40px)" %}
+  </header>
+  <div class="section-text">
+    {{ content }}
+  </div>
+  {% include photos.html pillar=page.pillar %}
+  <section class="home-section">
+    <h2>{{ pillar.name }} posts</h2>
+    {% include post-cards.html posts=posts %}
+  </section>
+</div>
