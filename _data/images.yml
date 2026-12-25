@@ -35,6 +35,10 @@ cover-tiered-storage-pool:
   height: 756
   width: 1344
   widths: [800, 1344]
+cover-tinkercad-meeps:
+  height: 900
+  width: 1600
+  widths: [800, 1600]
 cover-vr-network:
   height: 756
   width: 1344
@@ -55,6 +59,10 @@ mcp-calculator-2:
   height: 1600
   width: 1109
   widths: [800, 1109]
+meeps-lineup:
+  height: 422
+  width: 1600
+  widths: [800, 1600]
 opencode-select-model:
   height: 675
   width: 1028
