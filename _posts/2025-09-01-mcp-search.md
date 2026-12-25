@@ -1,17 +1,33 @@
 ---
-title: "Enabling a Language Model to Search the Internet"
-description: "A small MCP server that lets a local language model look things up with Google Search."
+title: "Give a Local AI Model Web Search with MCP"
+description: "A small MCP server that lets a local language model look things up on the web."
 pillar: prompt
 cover_alt: "Illustration of a magnifying glass connected to a small computer chip"
 ---
 
-# Enabling a Language Model to Search the Internet  
+# Give a Local AI Model Web Search with MCP
 
-Refer to my previous post about giving a language model access to a calculator for the main idea of how MCP works: [link](https://bentay85.github.io/2025/08/27/mcp.html)  
+A language model only knows what was in its training data, so it can't tell you about anything recent. This project gives a model on your own PC a way to search the web. It builds on my earlier post, [Give a Local AI Model a Calculator with MCP]({{ '/2025/08/27/mcp.html' | relative_url }}), which explains the basics.
 
-In this post, I wanted to give the Language Model the capability to search the internet. This can be done by making a API call to Google Search and passing the relevant fields in the search results to the Language Model. See [link](https://developers.google.com/custom-search/v1/overview) for documentation on how to get a Google API Key and a Google Custom Search Engine ID. This is completely free to use, up to 100 searches a day. We will set the GOOGLE_API_KEY and the GOOGLE_CSE_ID up as Environment Variables so that we do not hardcode these into our Python script.  
+> **Update, December 2026:** The Google service used here no longer accepts new customers, and [Google is shutting it down on 1 January 2027](https://developers.google.com/custom-search/v1/overview). The approach still works, but you will need a different search provider. Only the `google_search` function in Step 2 has to change.
 
-### The Search MCP Server
+## What you need
+
+- **[LM Studio](https://lmstudio.ai/)** and a model that can use tools, set up as in the calculator post.
+- **Python** with the `mcp` and `google-api-python-client` packages installed.
+- **A Google API key and a Custom Search Engine ID**, if you already have access to the service. It includes 100 free searches a day.
+
+## How it works
+
+When you ask something that needs fresh information, the model sends a search request to a small Python program, the MCP server. The server passes it to Google and returns the title, link and summary of the top three results. The model then uses those to write its answer.
+
+## Step 1: Store your keys safely
+
+Save your two keys as environment variables named `GOOGLE_API_KEY` and `GOOGLE_CSE_ID`. The script reads them from there, so they never appear in the code.
+
+## Step 2: Create the search server
+
+Save this script as `main.py`. Mine is in `D:/mcp_search/`.
 
 ```python
 import os
@@ -57,11 +73,13 @@ def google_search(query: str) -> list:
 if __name__ == "__main__":
     if api_key and cse_id:
         mcp.run()
-```  
+```
 
-### Configuring LM Studio to Use the Search Tool
+If either key is missing, the server won't start. Check the environment variables first if the tool doesn't appear in LM Studio.
 
-This was my mcp.json file:
+## Step 3: Connect it to LM Studio
+
+In an LM Studio chat, click **Integrations**, then **Install**, then **Edit mcp.json**. Add the search server, changing both paths to match yours:
 
 ```json
 {
@@ -74,11 +92,12 @@ This was my mcp.json file:
     }
   }
 }
-```  
+```
 
-### Teaching the Language Model to Use the Tool
+## Step 4: Tell the model when to use it
 
-The System Prompt:
+Add this to the system prompt, the standing instructions the model reads before every chat:
+
 ```
 You have access to a tool called google_search.
 
@@ -87,4 +106,8 @@ Input: { "query": "<search terms>" }
 Output: JSON array of up to 3 results with title, link, and snippet.
 
 Use this tool whenever the user asks something that requires a web search.
-```  
+```
+
+## The result
+
+The model can now look things up instead of guessing. It sees only the short summary of each result, not the full page, so follow the links before relying on anything important.

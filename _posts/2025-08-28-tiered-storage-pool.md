@@ -1,31 +1,47 @@
 ---
-title: "Tiered Storage Pool for Old 2.5 Inch Drives"
-description: "Combining an old SSD and two salvaged hard drives into one fast volume, in a 3D printed enclosure."
+title: "Turn Old 2.5-Inch Drives into One Fast Storage Pool"
+description: "Combining an old SSD and two salvaged hard drives into one volume, in a 3D printed enclosure."
 pillar: homelab
 cover_alt: "Illustration of three small drives stacked in a green enclosure"
 ---
-# Tiered Storage Pool for Old 2.5 Inch Drives
 
-### Introduction  
+# Turn Old 2.5-Inch Drives into One Fast Storage Pool
 
-I had an old 2.5" SSD gathering dust, along with two 500GB 2.5" HDDs that I’d salvaged from portable hard disk enclosures. My PSU still had three unused SATA power lines, and my motherboard had six free SATA ports—plenty of room to experiment.  
+I had an old 2.5-inch SSD gathering dust, along with two 500 GB hard drives salvaged from portable enclosures. My PC still had spare power connectors and six free SATA ports, so I combined all three drives into a single large volume in Windows. It has the speed of an SSD and the space of the hard drives.
 
-What I wanted was simple: combine these drives into a single, massive volume in Windows. The idea was to use the SSD as a high-speed cache so writes would be fast, while the HDDs would provide the bulk of the storage for less frequently accessed data. In other words, hot data on the SSD, cold data on the HDDs.  
+## What you need
 
-This setup is essentially a tiered storage pool, where different types of drives work together as one. The SSD delivers the speed, the HDDs provide the capacity, and Windows intelligently decides where to place the data. The result is the best of both worlds—quick responsiveness without sacrificing storage space.  
+- **At least one SSD and one hard drive** that you are happy to erase.
+- **A free SATA port and SATA power connector** for each drive.
+- **Windows 11**, which includes Storage Spaces.
+- **A 3D printer**, if you want to make the drive enclosure.
 
-The catch? Although Windows 11 comes with the Storage Spaces software, tiered storage pools are only available through configuration in PowerShell. Once enabled, though, it feels like having a DIY hybrid drive: fast, efficient, and surprisingly elegant for repurposed hardware.  
+> **Warning:** Creating a pool erases every drive in it. The `Simple` setting used here also keeps no spare copy of your data, so if one drive fails you can lose everything in the pool. Use it for files you have backed up or can replace.
 
-### Enclosure  
+## How it works
 
-While looking for a solution to house my 2.5-inch drives, I came across a [model](https://www.printables.com/model/888811-4-25-drive-bay) on Printables.com. The original design was a 4-bay enclosure, but I only needed space for three drives. Using Tinkercad, I modified the model to create a custom 3-bay version. Once the edits were complete, I 3D printed the enclosure and used double sided foam tape to secure it in my PC.  
+This setup is called a tiered storage pool. Windows treats the drives as one volume and decides where to keep each piece of data. Files you use often ("hot" data) stay on the fast SSD, and the rest ("cold" data) moves to the roomier hard drives.
 
-{% include image.html name="storage-pool-1" figure=true alt="3D model of the custom 3-bay enclosure for 2.5 inch drives, shown in blue" %}  
+The catch is that the Storage Spaces settings in Windows 11 don't offer tiers. You have to set them up with PowerShell.
 
-I screwed the 3D printed slids onto the SSD and HDDs and I’m happy to report that all three drives fit into the enclosure perfectly. It was a simple yet satisfying project that combined 3D modeling and practical functionality, resulting in a neat, custom-fit storage solution.  
+## Step 1: Print an enclosure
 
-### Setting Up Storage Spaces in Windows  
-After preparing the disks by using the Disk Management tool to wipe all data and delete any existing partitions, they were ready to be added to a Storage Pool. I set up the storage pool using the following PowerShell commands:  
+I started from a [4-bay enclosure on Printables](https://www.printables.com/model/888811-4-25-drive-bay). I only needed room for three drives, so I used Tinkercad to cut it down to three bays.
+
+{% include image.html name="storage-pool-1" figure=true alt="3D model of the custom 3-bay enclosure for 2.5 inch drives, shown in blue" caption="My 3-bay version of the enclosure." %}
+
+I screwed the printed slides onto the drives and fixed the enclosure inside my PC with double-sided foam tape. All three drives fit perfectly.
+
+## Step 2: Wipe the drives
+
+Open **Disk Management** in Windows and delete every partition on the drives you want to use. Check that you have picked the right drives, because this can't be undone.
+
+## Step 3: Create the storage pool
+
+Open PowerShell as an administrator and run the commands below. Change two things first:
+
+- **The storage subsystem name.** Mine includes my PC's name, `BenPC`. Run `Get-StorageSubSystem` to find yours.
+- **The tier sizes at the end.** Mine are 231 GB for the SSD and 930 GB for the hard drives. The size check in the next section shows what your drives support.
 
 ```powershell
 $disks = Get-PhysicalDisk |? {$_.CanPool -eq $true}
@@ -33,43 +49,51 @@ New-StoragePool -FriendlyName "HybridPool" -StorageSubsystemFriendlyName "Window
 $ssd_tier = New-StorageTier -StoragePoolFriendlyName "HybridPool" -FriendlyName "SSD_Tier" -MediaType SSD -ResiliencySettingName Simple
 $hdd_tier = New-StorageTier -StoragePoolFriendlyName "HybridPool" -FriendlyName "HDD_Tier" -MediaType HDD -ResiliencySettingName Simple
 New-VirtualDisk -StoragePoolFriendlyName "HybridPool" -FriendlyName "HybridDisk" -StorageTiers @($ssd_tier,$hdd_tier) -StorageTierSizes @(231GB,930GB)
-```  
+```
 
-There were some PowerShell commands that were very helpful in the debugging process, while I was learning to use Storage Spaces.  
+The first line picks up **every** drive that is available for pooling. Run `Get-PhysicalDisk` beforehand to make sure that list holds only the drives you mean to use.
+
+## Step 4: Check your work
+
+These commands helped me while I was learning how Storage Spaces fits together. They only show information and change nothing.
 
 ```powershell
-#Show Storage Subsystem 	
+# Show the storage subsystem
 Get-StorageSubSystem
 
-#Show disks	
+# Show disks
 Get-PhysicalDisk
- 
-#Show storage pools 		
+
+# Show storage pools
 Get-StoragePool
 
-#Show storage tiers 		
+# Show storage tiers
 Get-StorageTier
 
-#Show virtual disk			
+# Show virtual disks
 Get-VirtualDisk
 
-#Show disks within storage pool
-$pool=Get-StoragePool -FriendlyName "Storage pool"
+# Show disks within the storage pool
+$pool=Get-StoragePool -FriendlyName "HybridPool"
 Get-PhysicalDisk -StoragePool $pool
 
-#Show size supported by storage tier
+# Show the sizes each storage tier supports
 Get-StorageTierSupportedSize -FriendlyName "SSD_Tier"
 Get-StorageTierSupportedSize -FriendlyName "HDD_Tier"
+```
 
-#Remove VirtualDisk
+If you want to start again, these commands remove the virtual disk and the pool, **along with everything stored on them**:
+
+```powershell
+# Remove the virtual disk
 Get-VirtualDisk -FriendlyName "HybridDisk" | Remove-VirtualDisk
 
-#Remove Storage Pool
+# Remove the storage pool
 Get-StoragePool -FriendlyName "HybridPool" | Remove-StoragePool
-```  
+```
 
-### Benchmarks  
+## The result
 
-While the CrystalDiskMark scores aren’t exactly record-breaking, I’m genuinely impressed with the performance of this old hardware—hardware that might have otherwise ended up in the e-waste pile. It’s rewarding to see these drives still delivering solid results and getting a second life.  
+CrystalDiskMark measured about 555 MB/s for reading large files and 252 MB/s for writing them. That won't break any records, but it is impressive for hardware that might otherwise have ended up as e-waste.
 
-{% include image.html name="storage-pool-2" figure=true alt="CrystalDiskMark results for the tiered pool: 554.73 MB/s sequential read and 251.84 MB/s sequential write" %}  
+{% include image.html name="storage-pool-2" figure=true alt="CrystalDiskMark results for the tiered pool: 554.73 MB/s sequential read and 251.84 MB/s sequential write" caption="Benchmark results for the finished pool." %}

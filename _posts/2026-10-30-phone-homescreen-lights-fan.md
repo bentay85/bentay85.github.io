@@ -1,32 +1,48 @@
 ---
-title: "Turning On The Lights And Fan From My Phone's Homescreen"
-description: "One-tap homescreen icons that control the room lights and fan, with no PC involved."
+title: "Control Your Lights and Fan from Your Phone's Home Screen"
+description: "One-tap home screen buttons that control the room lights and fan, with no PC involved."
 pillar: homelab
 cover_alt: "Illustration of a phone controlling a lamp and a standing fan"
 ---
-# Turning On The Lights And Fan From My Phone's Homescreen
 
-In a previous post I used a smart clock with a built-in Smart IR device, the **tinytuya** library and some Windows automation to switch my TV on and off with the PC: [link](https://bentay85.github.io/2026/04/15/smart-clock.html)
+# Control Your Lights and Fan from Your Phone's Home Screen
 
-That setup works, but it runs from the PC, and the PC only handles what it was scripted to do. The next step was to control my lights (through the IR blaster) plus my Xiaomi smart fan directly from an icon on my phone's homescreen - no PC involved. Since both devices are on the LAN, the phone can talk to them just as well as the desktop does.
+I already had a [smart clock that switches my TV on and off]({{ '/2026/04/15/smart-clock.html' | relative_url }}) with my PC. That works well, but only while the PC is running. Next, I wanted one tap on my phone to control my lamp and my Xiaomi fan, with no PC involved.
 
-### The Tech Stack
+Both devices are on my home network, so the phone can talk to them directly.
 
-*   **Termux and Termux:Widget**: a terminal and homescreen shortcut app on Android.
-*   **tinytuya**: controls the Smart IR blaster to toggle the lamp.
-*   **python-miio**: controls the Xiaomi smart fan over the LAN.
-*   **WinSCP**: to copy the scripts from my PC to the phone over SSH.
+## What you need
 
-### Getting Termux Onto The Phone
+- **An Android phone** on the same network as your devices.
+- **A Tuya-compatible IR device**, to control the lamp. Mine is built into the clock from the earlier post.
+- **A Xiaomi smart fan.** Mine is the `dmaker.fan.1c` model.
+- **[WinSCP](https://winscp.net/)** on your PC, to copy files to the phone.
+- **Some comfort with a command line.** This project involves more of it than most of my guides.
 
-Termux is not on the Play Store in a working state, so I installed it the open-source way:
+## How it works
 
-1.  Install the [F-Droid](https://f-droid.org/en/) app store from its website.
-2.  From within F-Droid, install **Termux** and **Termux:Widget**.
+| Part | What it does |
+| --- | --- |
+| Termux | Runs Linux commands and Python on Android |
+| Termux:Widget | Puts scripts on the home screen as buttons |
+| tinytuya | Sends the lamp's signal through the IR device |
+| python-miio | Controls the Xiaomi fan over the network |
 
-### Copying Files Over: SSH On The Phone
+The two devices behave differently, and the script allows for that:
 
-To move files from Windows to the phone I ran an SSH server on the phone and connected with WinSCP. In Termux:
+- **The fan reports back.** The script reads whether it is on, sends a command only if something needs to change, then checks again. Pressing the button twice does no harm.
+- **The lamp doesn't.** Infrared works like a TV remote: the signal goes out and nothing comes back. The lamp's remote has one power button, so each press simply switches the lamp to the opposite state. If the lamp ends up wrong, press the same button again. The lamp switches over and the fan stays as it is.
+
+## Step 1: Install Termux
+
+I installed Termux through F-Droid, an app store for open-source software, because the Play Store doesn't have a working version.
+
+1. Install [F-Droid](https://f-droid.org/en/) from its website.
+2. In F-Droid, install **Termux** and **Termux:Widget**.
+
+## Step 2: Connect your PC to the phone
+
+I copied the files over with SSH, a secure way to connect two devices. In Termux, run these commands to install it, set a password and start the server. Set the password before starting the server, or you won't be able to log in.
 
 ```bash
 pkg install openssh
@@ -34,22 +50,25 @@ passwd
 sshd
 ```
 
-Set the password *before* starting the server, otherwise you cannot log in. Then find the phone's IP address - mine showed up on my router's homepage under connected devices - and check the username inside Termux with:
+Next, find your username:
 
 ```bash
 whoami
 ```
 
-In WinSCP, choose SFTP, enter that username, the phone's IP and port **8022** (Termux's SSH runs on a high port), enter the password, and copy the project folder over to the phone. One gotcha: files copied from Windows arrive with CRLF line endings, which breaks `#!` shebang lines on Android. My install script fixes this with `sed -i 's/\r$//'` on every script it installs.
+You also need the phone's IP address. Mine was listed under connected devices on my router's admin page.
 
-### Getting The Device Credentials
+In WinSCP, choose **SFTP** and enter the phone's IP address, port **8022**, your username and your password. You can now copy the project folder to the phone.
 
-Two sets of credentials are needed, one per device:
+> **Note:** Files made on Windows mark the end of each line differently, which stops scripts from running on Android. To fix a script, run `sed -i 's/\r$//'` followed by its filename. My install script does this automatically.
 
-*   **Smart IR blaster**: the device ID, local key and IP address for tinytuya. The whole Tuya IoT Platform + `python -m tinytuya wizard` process to retrieve these is covered in my smart clock post: [link](https://bentay85.github.io/2026/04/15/smart-clock.html). I reused the same values from `devices.json` on the PC.
-*   **Xiaomi fan**: python-miio authenticates with a per-device *token*. I extracted mine with [Xiaomi-cloud-tokens-extractor](https://github.com/PiotrMachowski/Xiaomi-cloud-tokens-extractor) by logging in with my Xiaomi account.
+## Step 3: Collect the device details
 
-Both secrets go in a `config.toml` next to the script, never in the code:
+- **IR device:** you need its device ID, local key and IP address. [Steps 2 and 3 of the smart clock post]({{ '/2026/04/15/smart-clock.html' | relative_url }}) explain how to get them. I reused the values from `devices.json` on my PC.
+- **Lamp:** you need the IR code for its power button, learned as in Step 4 of the same post.
+- **Xiaomi fan:** you need its token, which works like a password. I got mine by signing in to my Xiaomi account with the [Xiaomi Cloud Tokens Extractor](https://github.com/PiotrMachowski/Xiaomi-cloud-tokens-extractor).
+
+Put everything in a file called `config.toml` beside the script. This keeps your keys out of the code, so you can share the code safely.
 
 ```toml
 [fan]
@@ -68,13 +87,13 @@ name = "light power on/off"
 code = "learned IR code from the lamp remote's power button"
 ```
 
-### IP Address Reservation
+## Step 4: Reserve the IP addresses
 
-Same lesson as the smart clock post: the phones' and PC's scripts find the devices by IP, so the IPs must never change. On my router I used **DHCP Address Reservation** to pin a static address for the Smart IR blaster and the fan (Advanced -> DHCP Server -> Address Reservation or similar). My fan ended up at `192.168.0.101` and the IR box at `192.168.0.100`.
+The script finds both devices by IP address, so those addresses must not change. In your router's settings, look for **Address Reservation**, often under **Advanced > DHCP Server**, and reserve one for each device. Mine are `192.168.0.100` for the IR device and `192.168.0.101` for the fan.
 
-### The Script: One Press, Both Devices
+## Step 5: Write the script
 
-The heart of the project is a single Python script, `home_group.py`, with three actions:
+My script, `home_group.py`, has three actions:
 
 ```text
 ~/automation/home_group.py on
@@ -82,12 +101,7 @@ The heart of the project is a single Python script, `home_group.py`, with three 
 ~/automation/home_group.py status
 ```
 
-The two devices behave differently, so the script handles them differently:
-
-*   **The fan** takes explicit on/off commands over MiOT via python-miio. The script *reads* the fan's reported power first, only writes when it differs from what was asked, then re-reads to confirm. A repeated press is therefore harmless.
-*   **The lamp** is driven by the IR blaster playing back the learned code from the lamp remote's single power button. Infrared is a blind toggle - nothing is acknowledged and nothing is remembered between presses, so each press sends the code exactly once. If the lamp ends up in the wrong state (it was already on when you pressed *On*), just press the same button again and it re-toggles, while the fan write is skipped because it already reports the state you asked for.
-
-The code below is an abridged version of what the *On* button runs - runnable, but stripped of the error handling that the real script has. It toggles the lamp and turns the fan on:
+Below is a shortened version of what the **On** button runs. It works, but leaves out the status checks and error handling. It toggles the lamp and turns the fan on.
 
 ```python
 import json
@@ -118,18 +132,28 @@ device.set_value("201", payload, nowait=True)
 time.sleep(0.6)  # let the box finish emitting before the socket closes
 ```
 
-The write to the IR box uses `nowait=True` because this box never answers a write, with a short sleep afterwards so it finishes emitting the signal before the socket closes.
+My IR device never replies to a command, so `nowait=True` tells the script not to wait for an answer. The short pause at the end gives the device time to finish sending the signal.
 
-An `install.sh` puts everything in place in one go: it copies `home_group.py` and `config.toml` to `~/automation/`, copies the shortcuts to `~/.shortcuts/` (where current Termux:Widget looks; older builds used `~/bin/`), strips any CRLF line endings, marks everything executable, and installs the Python dependencies:
+## Step 6: Install everything on the phone
+
+In Termux, install Python and the two libraries:
 
 ```bash
 pkg install python
 pip install 'python-miio>=0.5.12,<0.6' 'tinytuya>=1.20.0,<2'
 ```
 
-### The Homescreen Buttons
+Then put the files in place:
 
-Termux:Widget runs any executable placed in `~/.shortcuts/`, so each button is a tiny bash wrapper around the script:
+- `home_group.py` and `config.toml` go in `~/automation/`.
+- The button scripts from the next step go in `~/.shortcuts/`, where Termux:Widget looks for them. Older versions used `~/bin/`.
+- Every script must be marked as executable with `chmod +x`.
+
+I put all of this in a small `install.sh`, so I can set everything up again with one command.
+
+## Step 7: Add the buttons
+
+Each button is a small script in `~/.shortcuts/`. This one runs the **On** action:
 
 ```bash
 #!/data/data/com.termux/files/usr/bin/bash
@@ -142,14 +166,16 @@ fi
 exit $rc
 ```
 
-The `termux-toast` lines (from the Termux:API app plus `pkg install termux-api`) pop up a green or red notification showing what happened - handy for debugging, but the buttons still work without them, they just stay quiet.
+The `termux-toast` lines are optional. They show a green or red message with the result, which helps when something goes wrong. To use them, install the Termux:API app and run `pkg install termux-api`.
 
-To get the buttons onto the homescreen:
+To place the buttons on your home screen:
 
-1.  Long-press the home screen > **Widgets** > **Termux:Widget**.
-2.  Drag one out and pick **Lights + Fan On** from the shortcut list.
-3.  Repeat for **Lights + Fan Off**. (Refresh the widget if new shortcuts are missing from the picker.)
+1. Long-press the home screen and choose **Widgets** > **Termux:Widget**.
+2. Drag one out and pick your shortcut from the list. Mine is called **Lights + Fan On**.
+3. Do the same for the **Off** button. If a new shortcut is missing from the list, refresh the widget.
 
-### The Result
+## The result
 
-One press on the homescreen and the fan spins up while the IR blaster toggles the lamp - without the PC being on. Two small annoyances worth remembering: if the fan is ever re-paired its token rotates, and if the IR box is removed and re-added in the Tuya app its local key rotates, so both need re-copying into `config.toml`.
+One tap starts the fan and switches the lamp, even when the PC is off.
+
+There are two things to remember for later. If you pair the fan again, its token changes. If you remove the IR device from the Tuya app and add it back, its local key changes. In either case, copy the new value into `config.toml`.

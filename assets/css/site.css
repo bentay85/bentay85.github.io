@@ -210,3 +210,10 @@ th { color: var(--bright); }
   .pillar-cards .card-text { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { .card { transition: none; } }
+
+/* ---- Notes, warnings and expandable sections in posts ---- */
+.post blockquote { padding: 14px 18px; background: var(--surface); color: var(--text); border-radius: 0 8px 8px 0; }
+.post blockquote p:last-child { margin: 0; }
+details { margin: 0 0 20px; padding: 14px 18px; border: 1px solid var(--line); border-radius: 8px; }
+summary { color: var(--link); cursor: pointer; font-weight: 600; }
+details[open] summary { margin-bottom: 16px; }
