@@ -13,7 +13,7 @@ This is part 2 of 3. Part 1 covers [setting up Strata and OpenCode]({{ '/2026/11
 
 ## What I tested
 
-- **Graphics card:** NVIDIA RTX 4060 Ti with 16 GB of memory (VRAM).
+- **Graphics card:** Zotac Gaming GeForce RTX 4060 Ti 16GB AMP, with 16 GB of memory (VRAM).
 - **System RAM:** 64 GB of DDR4.
 - **Model:** Qwen3.8-Flash-Next in the IQ3_S version, running in [Strata](https://github.com/Niko1221/Strata).
 - **Context window:** 262,144 tokens (256K).

@@ -22,7 +22,7 @@ I built a workflow that goes from one image to a textured, watertight model, and
 
 ## What you need
 
-- **An NVIDIA graphics card.** Mine is an RTX 4060 Ti with 16 GB of graphics memory. I haven't tested a smaller one.
+- **An NVIDIA graphics card.** Mine is a Zotac Gaming GeForce RTX 4060 Ti 16GB AMP, with 16 GB of graphics memory. I haven't tested a smaller one.
 - **32 GB of RAM** should be more than enough. My PC has 64 GB.
 - **ComfyUI 0.48.0 or newer.** Older versions don't include all the nodes this workflow uses. If yours needs a fresh start, see [how I migrated to a clean ComfyUI install]({{ '/2026/01/21/comfyui.html' | relative_url }}).
 - **[My ComfyUI-3DPrintNodes](https://github.com/bentay85/ComfyUI-3DPrintNodes).** The workflow file is included. It is also [on Civitai](https://civitai.com/models/3080314/image-to-3d-pixal3d-direct3d-v3-ultratex), which may ask you to sign in.

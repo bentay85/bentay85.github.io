@@ -19,10 +19,10 @@ These are the parts in my PC:
 - **CPU cooler:** Thermalright Assassin X 120 Refined SE.
 - **Motherboard:** MSI PRO B550M-P WIFI6E.
 - **Memory (RAM):** 64 GB Corsair Vengeance LPX DDR4 at 3200 MHz, as two 32 GB sticks.
-- **Graphics card (GPU):** Zotac Gaming GeForce RTX 4060 Ti with 16 GB of memory.
+- **Graphics card (GPU):** Zotac Gaming GeForce RTX 4060 Ti 16GB AMP.
 - **Main storage:** 1 TB Crucial P3 Plus NVMe SSD.
-- **Second storage:** 512 GB Transcend Gen 3 NVMe SSD.
-- **Wireless:** MSI Herald-BE Wi-Fi 7 adapter.
+- **Backup drive:** 512 GB Transcend 220S, a Gen 3 NVMe SSD. It was the main drive in my old PC.
+- **Wireless:** MSI Herald-BE Wi-Fi 7 adapter, carried over from an older build.
 - **Power supply:** Corsair RM750e, rated at 750 W.
 - **Case:** SilverStone PS15, kept from a budget gaming PC I had in 2019.
 - **Fans:** two Arctic P12 at the front and one Arctic P12 Pro at the back.
@@ -52,11 +52,11 @@ These are the prices I paid:
 
 | Part | Bought | Price |
 | --- | --- | ---: |
-| RTX 4060 Ti 16 GB | January 2024 | S$655.34 (US$505) |
-| 64 GB DDR4 RAM | January 2025 | S$134.80 (US$104) |
-| CPU cooler | January 2025 | S$28.00 (US$22) |
-| 1 TB Crucial P3 Plus | April 2025 | S$74.83 (US$58) |
-| Ryzen 7 5700X, motherboard and power supply, as a bundle | August 2026 | S$534.00 (US$411) |
+| Zotac Gaming GeForce RTX 4060 Ti 16GB AMP | 6 January 2024 | S$655.34 (US$505) |
+| 64 GB DDR4 RAM | 23 January 2025 | S$134.80 (US$104) |
+| CPU cooler | 30 January 2025 | S$28.00 (US$22) |
+| 1 TB Crucial P3 Plus | 6 April 2025 | S$74.83 (US$58) |
+| Ryzen 7 5700X, motherboard and power supply, as a bundle | 15 August 2026 | S$534.00 (US$411) |
 | **Subtotal** | | **S$1,426.97 (US$1,099)** |
 
 ### Parts without a receipt
@@ -66,7 +66,7 @@ These are estimates from Singapore online listings I looked up in December 2026,
 | Part | Estimated price |
 | --- | ---: |
 | MSI Herald-BE Wi-Fi 7 adapter | S$89 (US$69) |
-| 512 GB Transcend Gen 3 SSD | S$106 (US$82) |
+| 512 GB Transcend 220S SSD | S$106 (US$82) |
 | SilverStone PS15 case | S$89 (US$69) |
 | Two Arctic P12 fans | S$16 (US$12) |
 | Arctic P12 Pro fan | S$18 (US$14) |
@@ -75,7 +75,13 @@ These are estimates from Singapore online listings I looked up in December 2026,
 
 That makes about **S$1,745 (US$1,344)** for the PC, or **S$2,144 (US$1,651)** with the monitor. The VR headset is extra.
 
-> **Warning:** Check memory prices before you copy this build. I paid S$134.80 (US$104) for my RAM in January 2025. In December 2026, I found the same kind of kit, new and sealed, listed at S$588 (US$453).
+> **Warning:** Prices have gone up since I bought the key parts, so don't expect to match what I paid. RAM and SSDs [rose sharply in 2026 because of a memory shortage](https://www.digitalcitizen.life/dram-and-ssd-prices-surge-again-as-memory-shortages-hit-pcs-and-phones/), and graphics cards can swing a lot too. I bought mine before that:
+>
+> - **Graphics card:** 6 January 2024, for S$655.34 (US$505).
+> - **RAM:** 23 January 2025, for S$134.80 (US$104). In December 2026, I found the same kind of kit, new and sealed, listed at S$588 (US$453).
+> - **1 TB SSD:** 6 April 2025, for S$74.83 (US$58).
+>
+> Check today's prices for these three before you plan a build.
 
 ## Why these parts
 
@@ -89,7 +95,17 @@ With 64 GB, I can run a model far too big for the graphics card alone. One of th
 
 ### Processor and motherboard: keep what works
 
-The Ryzen 7 5700X uses AMD's older AM4 socket, which works with DDR4 memory. Choosing it in 2026 meant I could keep the RAM and cooler I had already bought. A newer AM5 board would have needed DDR5 memory.
+I chose the Ryzen 7 5700X so that I could keep the cooler I already had.
+
+I stayed on AM4, AMD's older processor socket, because of memory. The newer AM5 socket needs DDR5 RAM, which was expensive, and I wanted to keep my 64 GB of DDR4.
+
+### Storage: a lucky match
+
+The motherboard has two slots for NVMe SSDs. One runs at PCIe Gen 4 speed and the other at the slower Gen 3. My Crucial drive is Gen 4 and my old Transcend drive is Gen 3, so each has a slot that matches it and neither is held back. I didn't plan that. It was a coincidence.
+
+### Wi-Fi 7 adapter: fast downloads
+
+The motherboard already has Wi-Fi 6E, but I had the Wi-Fi 7 adapter from an older build, so I carried it over. It connects to my router with Multi-Link Operation (MLO), a Wi-Fi 7 feature that uses more than one Wi-Fi band at the same time. That gives me fast downloads for AI models from Hugging Face and PC games from Steam, which are often very large.
 
 ### Power supply: ready for the next card
 

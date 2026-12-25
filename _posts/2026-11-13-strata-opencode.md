@@ -13,7 +13,7 @@ This is part 1 of 3. It covers the setup. Part 2 looks at [whether a 256K contex
 
 ## What you need
 
-- **A graphics card with 16 GB of memory.** Mine is an NVIDIA RTX 4060 Ti.
+- **A graphics card with 16 GB of memory.** Mine is a Zotac Gaming GeForce RTX 4060 Ti 16GB AMP.
 - **64 GB of system RAM.** Mine is DDR4.
 - **[Strata](https://github.com/Niko1221/Strata)**, a free, open-source program that runs large AI models on ordinary PCs.
 - **[OpenCode](https://opencode.ai/)**, an open-source coding agent. I use the desktop app.
