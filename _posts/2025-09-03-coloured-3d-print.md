@@ -4,7 +4,7 @@ title: "Coloured 3D Print from an Image"
 
 # Coloured 3D Print from an Image  
 
-<a href='https://postimg.cc/8fkwPdCh' target='_blank'><img src='https://i.postimg.cc/7h0R9m8Q/Comfy-UI-00010.png' border='0' alt='Comfy-UI-00010'/></a>  
+{% include image.html name="coloured-print-source" figure=true alt="Eight-step workflow from an AI-generated unicorn image to a textured 3D model, cleaned up, reduced to six colours and sliced with tree supports" %}  
 
 The workflow uses AI to generate a 3D model with textures. The textures are then baked into Vertex Colors so the model imports into Bambu Studio seamlessly. Some manual painting is still necessary to make the model look perfect for printing, but this method saves a huge amount of time compared to painting the entire model manually.  
 

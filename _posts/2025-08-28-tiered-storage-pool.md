@@ -17,7 +17,7 @@ The catch? Although Windows 11 comes with the Storage Spaces software, tiered st
 
 While looking for a solution to house my 2.5-inch drives, I came across a [model](https://www.printables.com/model/888811-4-25-drive-bay) on Printables.com. The original design was a 4-bay enclosure, but I only needed space for three drives. Using Tinkercad, I modified the model to create a custom 3-bay version. Once the edits were complete, I 3D printed the enclosure and used double sided foam tape to secure it in my PC.  
 
-<a href='https://postimg.cc/ZBmSVJG8' target='_blank'><img src='https://i.postimg.cc/3R4xrR9c/Screenshot-2025-08-28-151145.png' border='0' alt='Screenshot-2025-08-28-151145'/></a>  
+{% include image.html name="storage-pool-1" figure=true alt="3D model of the custom 3-bay enclosure for 2.5 inch drives, shown in blue" %}  
 
 I screwed the 3D printed slids onto the SSD and HDDs and I’m happy to report that all three drives fit into the enclosure perfectly. It was a simple yet satisfying project that combined 3D modeling and practical functionality, resulting in a neat, custom-fit storage solution.  
 
@@ -69,4 +69,4 @@ Get-StoragePool -FriendlyName "HybridPool" | Remove-StoragePool
 
 While the CrystalDiskMark scores aren’t exactly record-breaking, I’m genuinely impressed with the performance of this old hardware—hardware that might have otherwise ended up in the e-waste pile. It’s rewarding to see these drives still delivering solid results and getting a second life.  
 
-<a href='https://postimages.org/' target='_blank'><img src='https://i.postimg.cc/T2rvGgfD/Screenshot-2025-08-28-154315.png' border='0' alt='Screenshot-2025-08-28-154315'/></a>  
+{% include image.html name="storage-pool-2" figure=true alt="CrystalDiskMark results for the tiered pool: 554.73 MB/s sequential read and 251.84 MB/s sequential write" %}  

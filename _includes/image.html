@@ -1,0 +1,19 @@
+{%- comment -%}
+  Responsive image from assets/img/, sized from _data/images.yml.
+  Prints nothing when the image does not exist yet, so templates can
+  refer to artwork that has not been made.
+    name    (required) image name without size or extension
+    alt     alternative text ("" for purely decorative images)
+    sizes   CSS sizes hint, defaults to the text column
+    eager   true for images visible without scrolling
+    figure  true wraps it in a figure that opens the full-size image
+    caption optional caption under a figure
+{%- endcomment -%}
+{%- assign img = site.data.images[include.name] -%}
+{%- if img -%}
+{%- assign img_base = '/assets/img/' | append: include.name | append: '-' | relative_url -%}
+{%- capture img_full -%}{{ img_base }}{{ img.width }}w.webp{%- endcapture -%}
+{%- if include.figure -%}<figure class="post-figure"><a href="{{ img_full }}">{%- endif -%}
+<img src="{{ img_full }}" srcset="{% for w in img.widths %}{{ img_base }}{{ w }}w.webp {{ w }}w{% unless forloop.last %}, {% endunless %}{% endfor %}" sizes="{{ include.sizes | default: '(min-width: 1280px) 950px, (min-width: 1031px) calc(100vw - 330px), calc(100vw - 54px)' }}" width="{{ img.width }}" height="{{ img.height }}" alt="{{ include.alt | escape }}"{% if include.eager %} fetchpriority="high"{% else %} loading="lazy"{% endif %} decoding="async">
+{%- if include.figure -%}</a>{%- if include.caption -%}<figcaption>{{ include.caption }}</figcaption>{%- endif -%}</figure>{%- endif -%}
+{%- endif -%}

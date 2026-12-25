@@ -40,7 +40,7 @@ strata launch
 
 Then press **`7`** on the keyboard to jump to the **Connect** page. It lists the supported apps - OpenCode, Codex CLI, Claude Code and others - with each app's setup template ready to copy. Here is what it looks like with OpenCode selected:
 
-<img src="https://i.postimg.cc/854vX2qw/connect-strata.png" alt="Strata's connect screen showing the OpenCode integration tab, with the config template written to ~/.config/opencode/opencode.json and a note that limit.input is required for compaction to work">
+{% include image.html name="strata-connect" figure=true alt="Strata's connect screen showing the OpenCode integration tab, with the config template written to ~/.config/opencode/opencode.json and a note that limit.input is required for compaction to work" %}
 
 A few things worth reading off this screen:
 
@@ -50,7 +50,7 @@ A few things worth reading off this screen:
 
 After that, open the OpenCode desktop app and pick the local model (`strata/qwen3.8-flash-next-iq3_s`) from the model dropdown - the agent then runs entirely against the local model. The model picker shows it under Recent as **Qwen3.8-Flash-Next (local)** from the **Strata (local)** provider, alongside the reasoning-effort selector (I run it at Medium):
 
-<img src="https://i.postimg.cc/zGN0MrM3/select-local-model.png" alt="OpenCode desktop app model picker with Qwen3.8-Flash-Next (local) from the Strata (local) provider selected under Recent, and a Medium reasoning-effort setting">
+{% include image.html name="opencode-select-model" figure=true alt="OpenCode desktop app model picker with Qwen3.8-Flash-Next (local) from the Strata (local) provider selected under Recent, and a Medium reasoning-effort setting" %}
 
 My config ended up looking like this (Strata's template plus my own edits - the API key is Strata's local one and is masked here, yours is generated on your machine):
 
