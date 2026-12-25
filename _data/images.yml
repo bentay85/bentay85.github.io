@@ -27,10 +27,22 @@ cover-comfyui:
   height: 756
   width: 1344
   widths: [800, 1344]
+cover-image-to-3d-workflow:
+  height: 756
+  width: 1344
+  widths: [800, 1344]
 cover-laptop-home-dashboard:
   height: 1122
   width: 1600
   widths: [800, 1600]
+cover-local-agent-rules:
+  height: 756
+  width: 1344
+  widths: [800, 1344]
+cover-mcp:
+  height: 756
+  width: 1344
+  widths: [800, 1344]
 cover-mcp-search:
   height: 756
   width: 1344
@@ -39,6 +51,30 @@ cover-multicolour-figures:
   height: 900
   width: 1600
   widths: [800, 1600]
+cover-phone-homescreen-lights-fan:
+  height: 756
+  width: 1344
+  widths: [800, 1344]
+cover-pinn:
+  height: 756
+  width: 1344
+  widths: [800, 1344]
+cover-pipecat:
+  height: 756
+  width: 1344
+  widths: [800, 1344]
+cover-smart-clock:
+  height: 756
+  width: 1344
+  widths: [800, 1344]
+cover-strata-memory:
+  height: 756
+  width: 1344
+  widths: [800, 1344]
+cover-strata-opencode:
+  height: 756
+  width: 1344
+  widths: [800, 1344]
 cover-tiered-storage-pool:
   height: 756
   width: 1344
