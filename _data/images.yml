@@ -27,6 +27,10 @@ cover-comfyui:
   height: 756
   width: 1344
   widths: [800, 1344]
+cover-laptop-home-dashboard:
+  height: 1122
+  width: 1600
+  widths: [800, 1600]
 cover-mcp-search:
   height: 756
   width: 1344
