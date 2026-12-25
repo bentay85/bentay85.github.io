@@ -7,9 +7,9 @@ cover_alt: "The inside of my gaming and AI desktop PC"
 
 # One PC for Flat Gaming, VR and Local AI
 
-Playing games on a monitor, streaming them to a VR headset and running AI models at home sounds like a job for three expensive machines. I do all of it on one mid-range desktop, which I upgraded a few parts at a time.
+Playing games on a flat screen, streaming VR games to a headset and running AI models at home sounds like a job for three expensive machines. I do all of it on one mid-range desktop, which I upgraded a few parts at a time.
 
-This post lists every part, what it cost and why it matters for each job. You can use it to plan a similar PC, or to decide which upgrade to buy first.
+It is overkill for gaming alone, but this PC has more than one job. This post lists every part, what it cost and why it matters for each job. You can use it to plan a similar PC, or to decide which upgrade to buy first.
 
 ## What you need
 
@@ -26,7 +26,6 @@ These are the parts in my PC:
 - **Power supply:** Corsair RM750e, rated at 750 W.
 - **Case:** SilverStone PS15, kept from a budget gaming PC I had in 2019.
 - **Fans:** two Arctic P12 at the front and one Arctic P12 Pro at the back.
-- **Monitor:** AOC Q27G2SG4B+, a 27-inch QHD (2560 x 1440) screen.
 
 ## How it works
 
@@ -36,11 +35,20 @@ The three jobs lean on different parts of the PC:
 | --- | --- |
 | Flat games | The graphics card, which draws the picture |
 | Wireless VR | The graphics card, plus a fast and steady connection to the headset |
-| Local AI | Graphics memory first, then system RAM |
+| Local AI | Graphics memory (VRAM) first, then system memory (RAM) |
 
-*Graphics memory*, or VRAM, is the memory built into the graphics card. An AI model runs fastest when it fits in there. If it doesn't fit, some software can place the rest in the PC's ordinary RAM, which is slower but much roomier.
+### Why AI needs both kinds of memory
 
-That is why the 16 GB graphics card and the 64 GB of RAM are the two parts that matter most here. Games alone would need less of both.
+A PC has two kinds of memory, and a large AI model can use both:
+
+- **VRAM** is the memory built into the graphics card. It is the fastest place to run a model, but mine has only 16 GB.
+- **RAM** is the PC's main memory. It is slower for AI, but I have 64 GB of it.
+
+When a model is too big for VRAM, some software splits it. The parts used most stay in VRAM for speed, and the rest sits in RAM. More of both means you can run bigger models, so these are the two most important choices in this build.
+
+For a worked example with real numbers, see [how a large model fits into 16 GB of VRAM and 64 GB of RAM]({{ '/2026/11/13/strata-memory.html' | relative_url }}).
+
+> **Note:** This is overkill for gaming. If you only play games, you can spend less, starting with the RAM. I bought this much memory because the same PC also runs AI models.
 
 ## What it cost
 
@@ -70,10 +78,9 @@ These are estimates from Singapore online listings I looked up in December 2026,
 | SilverStone PS15 case | S$89 (US$69) |
 | Two Arctic P12 fans | S$16 (US$12) |
 | Arctic P12 Pro fan | S$18 (US$14) |
-| AOC 27-inch QHD monitor, based on the similar Q27G2S | S$399 (US$307) |
-| **Subtotal** | **S$717 (US$552)** |
+| **Subtotal** | **S$318 (US$245)** |
 
-That makes about **S$1,745 (US$1,344)** for the PC, or **S$2,144 (US$1,651)** with the monitor. The VR headset is extra.
+That makes about **S$1,745 (US$1,344)** for the PC. The VR headset is extra.
 
 > **Warning:** Prices have gone up since I bought the key parts, so don't expect to match what I paid. RAM and SSDs [rose sharply in 2026 because of a memory shortage](https://www.digitalcitizen.life/dram-and-ssd-prices-surge-again-as-memory-shortages-hit-pcs-and-phones/), and graphics cards can swing a lot too. I bought mine before that:
 >
@@ -91,7 +98,7 @@ The RTX 4060 Ti came in 8 GB and 16 GB versions. For local AI, the 16 GB is the 
 
 ### RAM: room for bigger models
 
-With 64 GB, I can run a model far too big for the graphics card alone. One of them [uses 59.5 GB of RAM with a 256K context window]({{ '/2026/11/13/strata-memory.html' | relative_url }}), so there is very little to spare.
+With 64 GB, I can run a model far too big for the graphics card alone. With one of them loaded, the PC uses 59.5 GB of RAM, so there is very little to spare.
 
 ### Processor and motherboard: keep what works
 
@@ -129,6 +136,6 @@ There are a few limits to know about:
 
 - **It does one heavy job at a time.** A large AI model fills nearly all the memory, so I have to close it before doing anything else demanding.
 - **AM4 is an older platform.** A big processor upgrade later would mean a new motherboard and new RAM.
-- **The total is a guide.** About a third of it is estimated, and prices move.
+- **The total is a guide.** Almost a fifth of it is estimated, and prices move.
 
 **Next:** To see what this hardware can do, [set up a local coding agent with Strata and OpenCode]({{ '/2026/11/13/strata-opencode.html' | relative_url }}).
