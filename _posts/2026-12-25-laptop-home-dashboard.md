@@ -88,7 +88,7 @@ nearest = min(working, key=distance)
 print(f"{readings[nearest['id']]}° at {nearest['name']}")
 ```
 
-For rainfall, change `air-temperature` to `rainfall` in the address. The rest stays the same.
+For rainfall, change `air-temperature` to `rainfall` in the address, and `°` to ` mm` in the last line.
 
 ### Minutes until the next bus
 
