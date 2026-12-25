@@ -1,5 +1,21 @@
 # Real photos shown on the page of their pillar. An entry stays
 # hidden until the image called `name` exists in assets/img/.
+- name: photo-game-figures
+  pillar: print
+  alt: 3D printed Tifa, 2B, Cloud, Ryu, a Ninja Turtle and Portal's turret and cube in a display case
+  caption: Tifa, 2B, Cloud, Ryu and friends
+- name: photo-mario-sonic
+  pillar: print
+  alt: 3D printed Luigi, Mario, Yoshi, Mega Man, Tails and Sonic in a display case
+  caption: Mario, Sonic and Mega Man
+- name: photo-robots-jets
+  pillar: print
+  alt: 3D printed Optimus Prime, Gundam and other robots with two model jets in a display case
+  caption: Optimus Prime, Gundam and two jets
+- name: photo-star-wars
+  pillar: print
+  alt: 3D printed Stormtrooper, Obi-Wan Kenobi, TIE Interceptor and X-wing in a display case
+  caption: Star Wars
 - name: photo-trace-e
   pillar: print
   alt: Full-colour 3D printed Trace-e robot

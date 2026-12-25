@@ -140,6 +140,8 @@ hr { border: 0; border-top: 1px solid var(--line); margin: 40px 0; }
 .post-cover { margin: 0 0 32px; }
 .post-cover img { display: block; width: 100%; border-radius: 10px; }
 figure img { border-radius: 8px; }
+/* Keep portrait photos from filling more than a screen. */
+.post-figure img { width: auto; max-height: 680px; }
 figcaption { color: var(--muted); font-size: 14px; margin-top: 8px; }
 .post-nav { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 56px; padding-top: 24px; border-top: 1px solid var(--line); }
 .post-nav a { text-decoration: none; line-height: 1.4; }

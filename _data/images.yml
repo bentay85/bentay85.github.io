@@ -35,6 +35,10 @@ cover-mcp-search:
   height: 756
   width: 1344
   widths: [800, 1344]
+cover-multicolour-figures:
+  height: 900
+  width: 1600
+  widths: [800, 1600]
 cover-tiered-storage-pool:
   height: 756
   width: 1344
@@ -47,6 +51,18 @@ cover-vr-network:
   height: 756
   width: 1344
   widths: [800, 1344]
+figure-2b:
+  height: 2661
+  width: 1600
+  widths: [800, 1600]
+figure-stormtrooper:
+  height: 1980
+  width: 1515
+  widths: [800, 1515]
+figures-colour-parts:
+  height: 827
+  width: 1600
+  widths: [800, 1600]
 hero:
   height: 756
   width: 1344
@@ -71,6 +87,22 @@ opencode-select-model:
   height: 675
   width: 1028
   widths: [1028]
+photo-game-figures:
+  height: 1200
+  width: 1600
+  widths: [800, 1600]
+photo-mario-sonic:
+  height: 1200
+  width: 1600
+  widths: [800, 1600]
+photo-robots-jets:
+  height: 1200
+  width: 1600
+  widths: [800, 1600]
+photo-star-wars:
+  height: 967
+  width: 1600
+  widths: [800, 1600]
 storage-pool-1:
   height: 800
   width: 633
