@@ -39,9 +39,9 @@
           <li>
             <a{% if page.url == '/' %} class="current"{% endif %} href="{{ '/' | relative_url }}">Home</a>
           </li>
-          {% for pillar in site.data.pillars %}{% if pillar.main %}
+          {% for pillar in site.data.pillars %}
           <li class="pillar-{{ pillar.id }}"><a href="{{ '/' | relative_url }}#{{ pillar.id }}">{{ pillar.name }}</a></li>
-          {% endif %}{% endfor %}
+          {% endfor %}
         </ul>
         <ul>
           {% for post in site.posts %}

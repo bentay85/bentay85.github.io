@@ -1,7 +1,7 @@
 ---
 title: "Getting a Smart Clock to Turn on My TV"
 description: "Using an infrared smart clock and Python to switch the TV on and off with the PC."
-pillar: bench
+pillar: homelab
 cover_alt: "Illustration of a desk clock sending an infrared beam to a television"
 ---
 # Getting a Smart Clock to Turn on My TV  

@@ -347,13 +347,13 @@
     #site-nav li { margin: 0 0 10px; }
   }
 
-  /* ---- Print / Prompt / Play ----
+  /* ---- Print / Prompt / Play / Homelab ----
      Each pillar has one accent colour. An element with a .pillar-*
      class exposes it as --accent to itself and its children. */
   .pillar-print { --accent: #ff9147; }
   .pillar-prompt { --accent: #4fcdb5; }
   .pillar-play { --accent: #b79bff; }
-  .pillar-bench { --accent: #d7cfbe; }
+  .pillar-homelab { --accent: #a6d854; }
 
   #site-nav .nav-pages li[class] a::before {
     content: "";
@@ -405,6 +405,10 @@
     margin: 0 0 24px;
     padding: 0;
   }
+  /* Four section cards: one, two or four across, never three and one. */
+  .pillar-cards { grid-template-columns: 1fr; }
+  @media (min-width: 560px) { .pillar-cards { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 1200px) { .pillar-cards { grid-template-columns: repeat(4, 1fr); } }
   section .pillar-cards li, section .post-cards li { text-align: left; }
   .pillar-cards a, .post-cards a {
     display: flex;

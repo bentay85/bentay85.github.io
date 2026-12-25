@@ -1,7 +1,7 @@
 ---
 title: "Turning On The Lights And Fan From My Phone's Homescreen"
 description: "One-tap homescreen icons that control the room lights and fan, with no PC involved."
-pillar: bench
+pillar: homelab
 cover_alt: "Illustration of a phone controlling a lamp and a standing fan"
 ---
 # Turning On The Lights And Fan From My Phone's Homescreen

@@ -25,12 +25,12 @@ title: "Print Prompt Play"
 </div>
 </div>
 
-Print Prompt Play is where I log the builds, runbooks, and fixes from my three hobbies. The common thread through everything I build is doing it locally, on my own hardware: running AI models on my own GPU instead of the cloud, streaming games around my own network, and printing the parts that hold it all together. When I work out how to make something and nobody has written it down, I write down the exact steps myself, so the next build is reproducible and anyone who hits the same wall can skip straight past it.
+Print Prompt Play is where I log the builds, runbooks, and fixes from my three hobbies, and from the homelab that ties them together. The common thread through everything I build is doing it locally, on my own hardware: running AI models on my own GPU instead of the cloud, streaming games around my own network, and printing the parts that hold it all together. When I work out how to make something and nobody has written it down, I write down the exact steps myself, so the next build is reproducible and anyone who hits the same wall can skip straight past it.
 
 <ul class="pillar-cards">
-{% for pillar in site.data.pillars %}{% if pillar.main %}{% assign card = 'card-' | append: pillar.id %}
-<li class="pillar-{{ pillar.id }}"><a href="#{{ pillar.id }}">{% include image.html name=card alt="" sizes="(min-width: 700px) 300px, calc(100vw - 54px)" %}<span class="card-body"><span class="card-title">{{ pillar.name }}</span><span class="card-topic">{{ pillar.topic }}</span><span class="card-text">{{ pillar.blurb }}</span></span></a></li>
-{% endif %}{% endfor %}
+{% for pillar in site.data.pillars %}{% assign card = 'card-' | append: pillar.id %}
+<li class="pillar-{{ pillar.id }}"><a href="#{{ pillar.id }}">{% include image.html name=card alt="" sizes="(min-width: 560px) 420px, calc(100vw - 54px)" %}<span class="card-body"><span class="card-title">{{ pillar.name }}</span><span class="card-topic">{{ pillar.topic }}</span><span class="card-text">{{ pillar.blurb }}</span></span></a></li>
+{% endfor %}
 </ul>
 
 ## Print: 3D printing
@@ -62,9 +62,9 @@ I game both on a flat screen and in VR, and story is what keeps me playing. On t
 
 {% include post-cards.html pillar="play" %}
 
-## Also on the bench
-{: #bench .pillar-heading .pillar-bench}
+## Homelab: storage and home automation
+{: #homelab .pillar-heading .pillar-homelab}
 
 Some projects are about the machine's plumbing, like [tiered storage pools]({{ p_storage.url | relative_url }}). Others exist purely for comfort at home, like the [smart clock that turns on my TV]({{ p_smart_clock.url | relative_url }}) and the [buttons on my phone's homescreen that run my room lights and fan]({{ p_homescreen.url | relative_url }}).
 
-{% include post-cards.html pillar="bench" %}
+{% include post-cards.html pillar="homelab" %}
