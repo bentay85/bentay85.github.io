@@ -1,0 +1,10 @@
+{%- comment -%} Photos from _data/photos.yml for one pillar; prints nothing until one exists. {%- endcomment -%}
+{%- assign shots = site.data.photos | where: "pillar", include.pillar -%}
+{%- capture shot_html -%}
+{%- for shot in shots -%}
+{%- if site.data.images[shot.name] -%}
+{%- include image.html name=shot.name alt=shot.alt caption=shot.caption figure=true sizes="(min-width: 700px) 300px, calc(100vw - 54px)" -%}
+{%- endif -%}
+{%- endfor -%}
+{%- endcapture -%}
+{%- if shot_html contains '<img' -%}<div class="photo-grid">{{ shot_html }}</div>{%- endif -%}

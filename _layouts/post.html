@@ -2,4 +2,9 @@
 layout: default
 ---
 
+{% assign pillar = site.data.pillars | where: "id", page.pillar | first %}
+{% if pillar %}<p class="post-pillar pillar-{{ pillar.id }}"><a href="{{ '/' | relative_url }}#{{ pillar.id }}">{{ pillar.name }}</a></p>{% endif %}
+{% assign cover = 'cover-' | append: page.slug %}
+{% if site.data.images[cover] %}<div class="post-cover">{% include image.html name=cover alt=page.cover_alt eager=true %}</div>{% endif %}
+
 {{ content }}

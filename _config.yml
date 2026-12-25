@@ -1,6 +1,6 @@
 theme: jekyll-theme-midnight
-title: "Ben’s Tech Notebook"
-description: "The project logs, technical runbooks, and problem-solving notes behind Ben’s engineering builds."
+title: "Print Prompt Play"
+description: "3D printing, local AI on a budget, and flat and VR gaming."
 url: "https://bentay85.github.io"
 defaults:
   - scope:

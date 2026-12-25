@@ -1,0 +1,10 @@
+{%- comment -%} Cards for every post in one pillar: include post-cards.html pillar="print" {%- endcomment -%}
+{%- assign cards = site.posts | where: "pillar", include.pillar -%}
+<ul class="post-cards">
+{%- for post in cards -%}
+{%- assign cover = 'cover-' | append: post.slug -%}
+<li class="pillar-{{ include.pillar }}"><a href="{{ post.url | relative_url }}">
+{%- include image.html name=cover alt="" sizes="(min-width: 700px) 300px, calc(100vw - 54px)" -%}
+<span class="card-body"><span class="card-title">{{ post.title | escape }}</span><span class="card-text">{{ post.description | escape }}</span><time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: '%-d %b %Y' }}</time></span></a></li>
+{%- endfor -%}
+</ul>

@@ -15,30 +15,33 @@
     <div class="site-banner">
       <div class="banner-title">
         {% if page.layout == 'post' %}
-          <a class="banner-link" href="{{ '/' | relative_url }}"><img class="banner-logo" src="{{ '/assets/img/logo.webp' | relative_url }}" alt=""><span class="banner-name">Ben’s Tech<br>Notebook</span></a>
+          <a class="banner-link" href="{{ '/' | relative_url }}"><img class="banner-logo" src="{{ '/assets/img/logo.webp' | relative_url }}" alt=""><span class="banner-name"><span>Print</span> <span>Prompt</span> <span>Play</span></span></a>
         {% else %}
-          <h1><a class="banner-link" href="{{ '/' | relative_url }}"><img class="banner-logo" src="{{ '/assets/img/logo.webp' | relative_url }}" alt=""><span class="banner-name">Ben’s Tech<br>Notebook</span></a></h1>
+          <h1><a class="banner-link" href="{{ '/' | relative_url }}"><img class="banner-logo" src="{{ '/assets/img/logo.webp' | relative_url }}" alt=""><span class="banner-name"><span>Print</span> <span>Prompt</span> <span>Play</span></span></a></h1>
         {% endif %}
       </div>
     </div>
 
     <div class="wrapper">
       <nav id="site-nav" aria-label="Site navigation">
-        <!-- Icon + two-line site name. Hidden while the top banner is
+        <!-- Icon + three-line site name. Hidden while the top banner is
              shown; at wide widths the banner is removed and this takes
              its place at the top of the panel. Same home-link logic as
              the banner: an h1 on pages without their own heading. -->
         <div class="nav-brand">
           {% if page.layout == 'post' %}
-            <a class="banner-link" href="{{ '/' | relative_url }}"><img class="banner-logo" src="{{ '/assets/img/logo.webp' | relative_url }}" alt=""><span class="banner-name">Ben’s Tech<br>Notebook</span></a>
+            <a class="banner-link" href="{{ '/' | relative_url }}"><img class="banner-logo" src="{{ '/assets/img/logo.webp' | relative_url }}" alt=""><span class="banner-name"><span>Print</span> <span>Prompt</span> <span>Play</span></span></a>
           {% else %}
-            <h1><a class="banner-link" href="{{ '/' | relative_url }}"><img class="banner-logo" src="{{ '/assets/img/logo.webp' | relative_url }}" alt=""><span class="banner-name">Ben’s Tech<br>Notebook</span></a></h1>
+            <h1><a class="banner-link" href="{{ '/' | relative_url }}"><img class="banner-logo" src="{{ '/assets/img/logo.webp' | relative_url }}" alt=""><span class="banner-name"><span>Print</span> <span>Prompt</span> <span>Play</span></span></a></h1>
           {% endif %}
         </div>
         <ul class="nav-pages">
           <li>
             <a{% if page.url == '/' %} class="current"{% endif %} href="{{ '/' | relative_url }}">Home</a>
           </li>
+          {% for pillar in site.data.pillars %}{% if pillar.main %}
+          <li class="pillar-{{ pillar.id }}"><a href="{{ '/' | relative_url }}#{{ pillar.id }}">{{ pillar.name }}</a></li>
+          {% endif %}{% endfor %}
         </ul>
         <ul>
           {% for post in site.posts %}

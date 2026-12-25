@@ -1,0 +1,30 @@
+# Real photos shown on the home page under their pillar. An entry stays
+# hidden until the image called `name` exists in assets/img/.
+- name: photo-trace-e
+  pillar: print
+  alt: Full-colour 3D printed Trace-e robot
+  caption: Trace-e robot
+- name: photo-flygon
+  pillar: print
+  alt: Multi-part 3D printed Flygon figure
+  caption: Multi-part Flygon
+- name: photo-mechanical-hand
+  pillar: print
+  alt: 3D printed mechanical hand controlled by the wearer's fingers
+  caption: Mechanical hand
+- name: photo-vacuum-dock
+  pillar: print
+  alt: 3D printed wall holder and charging dock with a stick vacuum in it
+  caption: Vacuum wall dock
+- name: photo-pipe-clips
+  pillar: print
+  alt: 3D printed clips holding a pipe in place
+  caption: Pipe clips
+- name: photo-snapmaker-u1
+  pillar: print
+  alt: Snapmaker U1 3D printer
+  caption: Snapmaker U1
+- name: photo-quest-3
+  pillar: play
+  alt: Quest 3 headset fitted with a BoboVR S3 Pro strap
+  caption: Quest 3 with BoboVR S3 Pro strap
