@@ -22,6 +22,8 @@ I built a workflow that goes from one image to a textured, watertight model, and
 
 ## What you need
 
+- **An NVIDIA graphics card.** Mine has 16 GB of graphics memory. I haven't tested a smaller one.
+- **32 GB of RAM** should be more than enough. My PC has 64 GB.
 - **ComfyUI 0.48.0 or newer.** Older versions don't include all the nodes this workflow uses. If yours needs a fresh start, see [how I migrated to a clean ComfyUI install]({{ '/2026/01/21/comfyui.html' | relative_url }}).
 - **[My ComfyUI-3DPrintNodes](https://github.com/bentay85/ComfyUI-3DPrintNodes).** The workflow file is included. It is also [on Civitai](https://civitai.com/models/3080314/image-to-3d-pixal3d-direct3d-v3-ultratex), which may ask you to sign in.
 - **About 24 GB of free disk space** for the AI models.
@@ -57,7 +59,7 @@ The other two save files for your slicer, and you add the one you need in step 4
 - **Save Mesh as STL** saves the shape only, for single-colour prints.
 - **Save Mesh as OBJ (Experimental)** saves the shape with a limited set of colours, for multicolour prints.
 
-Clean Mesh is the one that matters most for printing. On one figure, 280 bad edges were left after the earlier steps. Clean Mesh brought that down to zero in about 40 seconds.
+Clean Mesh is the one that matters most for printing. In the run I timed for this post, 506 bad edges were left after the earlier steps. Clean Mesh brought that down to zero.
 
 ## Step 1: Install the custom nodes
 
@@ -101,12 +103,23 @@ The OBJ comes with a small `.mtl` file that holds the colours. Keep the two toge
 
 - **Small details are missing:** set `drop_small_components` to 0 in the **Remesh Mesh** node. It normally removes small floating pieces, but it can remove real details too.
 - **The model is a bust, or is cut off at the bottom:** lower `sign_mode.fill` in **Remesh Mesh** from 20 to about 5. At 20, the open base stayed open and I got a paper-thin shell.
-- **You have a fast graphics card:** turn on the 1536 stage for more detail. Select its three bypassed nodes, press `Ctrl+B`, and set the **Remesh Mesh** resolution to 1536. I left this stage off because it is slow.
+- **You have a fast graphics card:** turn on the 1536 stage for more detail. Select its three bypassed nodes, press `Ctrl+B`, and set the **Remesh Mesh** resolution to 1536. I left this stage off because it is slow. The 1024 stage already takes about half of the total time.
 - **You want to start smaller:** I wouldn't. Direct3D-V3 also has a 512 version, but it removed details that were already in the rough shape.
 
 ## The result
 
 One picture goes in, and a textured, watertight model comes out, ready for a slicer. You no longer need a separate program to repair it.
+
+On my PC, one full run took just under five minutes with the default settings. These were the main AI steps:
+
+| Step | Time |
+| --- | --- |
+| Pixal3D rough shape (two passes) | About 9 seconds |
+| Direct3D-V3 fine detail at 1024 | 2 minutes 17 seconds |
+| UltraTex painting | 15 seconds |
+| **Whole run** | **4 minutes 52 seconds** |
+
+The rest of the time goes on loading models, preparing the picture, repairing the mesh and building the texture. The finished model had 698,068 triangles.
 
 It does have limits:
 
