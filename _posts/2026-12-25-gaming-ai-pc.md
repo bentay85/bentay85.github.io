@@ -2,7 +2,7 @@
 title: "One PC for Gaming, VR and Local AI"
 description: "The parts in the PC I use for flat games, VR and local AI, with what each one cost and when I bought it."
 pillar: homelab
-cover_alt: "The inside of my gaming and AI desktop PC"
+cover_alt: "Illustration of an open desktop PC linked by glowing lines to a monitor and a VR headset, with a network of connected dots floating above"
 ---
 
 # One PC for Gaming, VR and Local AI
