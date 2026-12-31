@@ -19,6 +19,10 @@ coloured-print-source:
   height: 734
   width: 1280
   widths: [800, 1280]
+cover-ai-video-call:
+  height: 900
+  width: 1600
+  widths: [800, 1600]
 cover-coloured-3d-print:
   height: 756
   width: 1344
