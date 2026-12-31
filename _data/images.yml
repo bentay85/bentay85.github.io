@@ -35,6 +35,10 @@ cover-image-to-3d-workflow:
   height: 756
   width: 1344
   widths: [800, 1344]
+cover-keychain-generator:
+  height: 900
+  width: 1600
+  widths: [800, 1600]
 cover-laptop-home-dashboard:
   height: 1122
   width: 1600
@@ -107,6 +111,10 @@ hero:
   height: 756
   width: 1344
   widths: [800, 1344]
+keychain-filament-guide:
+  height: 904
+  width: 1600
+  widths: [800, 1600]
 logo:
   height: 144
   width: 144
