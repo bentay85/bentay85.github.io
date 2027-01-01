@@ -139,5 +139,3 @@ This only works if `input` is set. Without it, OpenCode never compacts, and long
 I have a coding agent that runs on my own hardware, with a 256K context window and room for a full 32K reply every time. It is slower than a cloud service, but my code stays on my PC unless I choose to push it to GitHub.
 
 The cost is memory. While the model is running, there is almost none left for anything else.
-
-**Next:** [Does a 256K context fit on a 16 GB GPU?]({{ '/2026/11/13/strata-memory.html' | relative_url }})

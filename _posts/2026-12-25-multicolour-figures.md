@@ -93,5 +93,3 @@ Both methods give you bright, solid colours with no paintbrush. Neither is bette
 Look closely and you can still see that these are 3D prints. There are faint layer lines, and small gaps where some parts meet.
 
 These figures are fan-made models of other people's characters. I print them for my own shelf. If you want to sell prints, check the designer's licence first, and remember that the characters belong to someone too.
-
-**Next:** If the character you want doesn't exist as a model yet, read [how to turn one image into a print-ready 3D model]({{ '/2026/12/25/image-to-3d-workflow.html' | relative_url }}).

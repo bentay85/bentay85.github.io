@@ -117,5 +117,3 @@ The script finds the IR device by its IP address, so that address must not chang
 When I press the power button on my PC, the clock signals the TV, and the picture is ready by the time I reach the login screen. When I shut down, the TV switches off too.
 
 One limitation is that the power signal is a toggle. If the TV is already on when the PC starts, the signal will switch it off.
-
-**Next:** I later used the same clock to [control my lights and fan from my phone]({{ '/2026/10/30/phone-homescreen-lights-fan.html' | relative_url }}).

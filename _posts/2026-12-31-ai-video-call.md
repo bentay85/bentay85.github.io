@@ -127,5 +127,3 @@ There are some limits to know about:
 - **It sees pictures, not video.** It can miss something quick that happens between two of them.
 - **The first reply is slower.** It can take about two seconds at the start of a call.
 - **Screen recorders miss the small window.** While you share your screen, the call shrinks to a small window that is hidden from screen capture, so that the avatar doesn't see itself. My recording software couldn't see it either, so I added a picture of it to the video.
-
-**Next:** To see the simpler project it all started from, read [how I built a local voice agent that can see]({{ '/2026/04/07/pipecat.html' | relative_url }}).

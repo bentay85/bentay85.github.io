@@ -129,5 +129,3 @@ It does have limits:
 - **Busts are still tricky.** Pixal3D tends to build them as thin, open shells, which gives the next stage a poor start.
 
 If you find a problem, please [open an issue on GitHub](https://github.com/bentay85/ComfyUI-3DPrintNodes/issues).
-
-**Next:** For another way to do this, using an online service and Blender, read [how I turned an image into a coloured 3D print]({{ '/2025/09/03/coloured-3d-print.html' | relative_url }}).

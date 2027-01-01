@@ -143,5 +143,3 @@ There are some limits to know about:
 - **The visitor count is a low estimate.** Ad blockers often stop the script. I use one for my whole home network, so my own visits from home aren't counted.
 - **It counts visits, not people.** Without cookies, someone who comes back later is counted again.
 - **It's one more thing to keep.** If the domain expires, links to the new address stop working.
-
-**Next:** For another project that costs almost nothing to run, see how I [turned an old laptop into a home dashboard]({{ '/2026/12/25/laptop-home-dashboard.html' | relative_url }}).

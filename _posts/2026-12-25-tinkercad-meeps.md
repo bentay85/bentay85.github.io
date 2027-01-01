@@ -60,5 +60,3 @@ Every Meep starts with a body. The rest is a face and a few extras:
 There are five Meeps so far: one hatching from its egg, a round one with wings, a chunky one with big eyes, a pointy one and a cube. Each has its own personality, and they all clearly belong to the same family.
 
 The path from idea to toy is short. She doesn't have to learn the slicer, and I don't have to recolour anything. She can think of a new Meep, build it and then hold it in her hand.
-
-**Next:** To start from a picture instead of a blank grid, read [how to turn one image into a print-ready 3D model]({{ '/2026/12/25/image-to-3d-workflow.html' | relative_url }}).

@@ -139,5 +139,3 @@ There are some limits to know about:
 - **The aircon doesn't confirm anything.** It has separate signals for on and off, so a second tap does no harm, but the app can't check that the signal arrived.
 - **It only works at home.** You can't switch off a forgotten fan from the office.
 - **It is made for my devices.** I haven't published the app, and a different fan or IR device would need changes to the code. That is the price of keeping it small.
-
-**Next:** To see how the lights and fan worked before the app, read [how I put them on my phone's home screen]({{ '/2026/10/30/phone-homescreen-lights-fan.html' | relative_url }}).

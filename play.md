@@ -5,6 +5,5 @@ description: "Story-driven games on the flat screen, roomscale VR, and the setup
 pillar: play
 permalink: /play/
 ---
-{% assign p_vr_network = site.posts | where: "slug", "vr-network" | first %}
 
-I game both on a flat screen and in VR, and story is what keeps me playing. On the flat screen I go for RPGs and cinematic adventures with characters worth rooting for. In VR, I look for what only VR can do: roomscale presence, hands-on interaction. I play games like modded Skyrim VR and Final Fantasy VII Rebirth. My all-time favourites are Eye of the Temple, Moss and the Titanfall 2 VR mod. I play on a Quest 3 with a BoboVR S3 Pro strap, over Virtual Desktop, through a [dedicated VR router]({{ p_vr_network.url | relative_url }}).
+I play on a flat screen and in VR, and a good story is what keeps me going. On the flat screen I choose RPGs and cinematic adventures. In VR I look for hands-on games that let me move around the room. These posts cover the setup that makes it all run smoothly at home.

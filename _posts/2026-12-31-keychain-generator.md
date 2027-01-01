@@ -119,5 +119,3 @@ There are some limits to know about:
 - **You have to be there for the pause.** With more colours than toolheads, the printer waits until you change the filament.
 
 Stitch is a Disney character. If you want to sell yours, use a picture you have the rights to.
-
-**Next:** If you would rather print a whole figure, read about [two ways to print multicolour figures]({{ '/2026/12/25/multicolour-figures.html' | relative_url }}).

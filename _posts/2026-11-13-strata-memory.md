@@ -95,5 +95,3 @@ It is usually back within seconds, because Windows keeps recently used files in 
 ## The result
 
 A 256K context does fit on a 16 GB graphics card with 64 GB of RAM, and the measurements back up the sums. System RAM is the real limit, not the graphics card. Plan to run very little else alongside it.
-
-**Next:** [Teach a local coding agent its limits with AGENTS.md]({{ '/2026/11/13/local-agent-rules.html' | relative_url }})

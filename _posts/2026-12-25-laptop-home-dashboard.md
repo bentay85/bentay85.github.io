@@ -178,5 +178,3 @@ There are a few limits to know about:
 - **New calendar events don't appear straight away.** The calendar only updates at midnight, unless you set it to check more often.
 - **It covers one bus service at one stop.** That suits us, but a busier stop would need a different layout.
 - **Anyone in the room can read it.** Think about which calendars you put on the screen.
-
-**Next:** For more home automation, see how I [control the lights and fan from my phone's home screen]({{ '/2026/10/30/phone-homescreen-lights-fan.html' | relative_url }}).
