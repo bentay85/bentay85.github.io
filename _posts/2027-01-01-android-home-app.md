@@ -9,7 +9,7 @@ cover_alt: "The Home Control app icon, a glowing light bulb, beside two phone sc
 
 It started with [a smart clock that switches my TV on and off]({{ '/2026/04/15/smart-clock.html' | relative_url }}). Then came [two home screen buttons for my lights and fan]({{ '/2026/10/30/phone-homescreen-lights-fan.html' | relative_url }}). Those buttons work, but they need Termux, Python and a folder of scripts on the phone.
 
-Now everything has come together in a single Android app called Home Control. It runs the lights, fan, aircon and curtains, and it shows the room temperature. I didn't write the code by hand. Gemini built the app from my old project, and this post explains how you can do the same with yours.
+Now everything has come together in a single Android app called Home Control. It runs the lights, fan, air conditioner (aircon) and curtains, and it shows the room temperature. I didn't write the code by hand. Gemini built the app from my old project, and this post explains how you can do the same with yours.
 
 ## What you need
 

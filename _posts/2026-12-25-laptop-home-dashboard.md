@@ -15,7 +15,7 @@ This post explains how it works, where the information comes from and how to set
 
 - **An old laptop.** Mine is an HP with a screen that folds right back, so it stands up like a tent.
 - **[Ubuntu Desktop](https://ubuntu.com/download/desktop)**, a free operating system. It replaces Windows on the laptop.
-- **A free LTA DataMall account key**, for bus and train information. You can request one from the [Land Transport Authority](https://datamall.lta.gov.sg/).
+- **A free LTA DataMall account key**, for bus and train information. DataMall is the open data site of Singapore's [Land Transport Authority](https://datamall.lta.gov.sg/) (LTA), and you can request a key there.
 - **A Google account**, if you want your calendar on the screen.
 - **Some comfort with Python.** I wrote the dashboard as a small Python program.
 
@@ -51,6 +51,8 @@ A screen that runs all day has to cope with a bad connection. If a service stops
 3. Leave the laptop plugged in.
 
 ## Step 2: Get access to the information
+
+> **Note:** Outside Singapore, look for open data from your own transport operator and weather service. Many transport operators publish theirs in a format called GTFS, and the live version is called GTFS Realtime.
 
 1. **Buses and trains:** request your account key from LTA DataMall. Find your bus stop code too, which is the five-digit number on the bus stop sign.
 2. **Weather:** nothing to do. The data.gov.sg weather service works without a key.
