@@ -35,6 +35,10 @@ cover-comfyui:
   height: 756
   width: 1344
   widths: [800, 1344]
+cover-custom-domain-github-pages:
+  height: 756
+  width: 1344
+  widths: [800, 1344]
 cover-gaming-ai-pc:
   height: 756
   width: 1344
@@ -103,6 +107,14 @@ cover-vr-network:
   height: 756
   width: 1344
   widths: [800, 1344]
+domain-analytics-snippet:
+  height: 460
+  width: 690
+  widths: [690]
+domain-dns-records:
+  height: 361
+  width: 953
+  widths: [953]
 figure-2b:
   height: 2661
   width: 1600
