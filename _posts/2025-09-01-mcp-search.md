@@ -9,7 +9,9 @@ cover_alt: "Illustration of a magnifying glass connected to a small computer chi
 
 A language model only knows what was in its training data, so it can't tell you about anything recent. This project gives a model on your own PC a way to search the web. It builds on my earlier post, [Give a Local AI Model a Calculator with MCP]({{ '/2025/08/27/mcp.html' | relative_url }}), which explains the basics.
 
-> **Update, December 2026:** The Google service used here no longer accepts new customers, and [Google is shutting it down on 1 January 2027](https://developers.google.com/custom-search/v1/overview). The approach still works, but you will need a different search provider. Only the `google_search` function in Step 2 has to change.
+> **Update, January 2027:** [Google set 1 January 2027 as the end date for the search service used here](https://developers.google.com/custom-search/v1/overview), so use [Exa](https://exa.ai) instead. It runs on a remote server, so there is nothing to install and you don't need a key. Skip Steps 1 and 2. In Step 3, replace the whole `google-search` entry with `"exa": { "url": "https://mcp.exa.ai/mcp" }`.
+>
+> In Step 4, tell the model to use `web_search_exa` to search and `web_fetch_exa` to read a page. Your search words go to Exa, and free use is limited. Its [setup guide](https://docs.exa.ai/reference/exa-mcp) has the details. The rest of this post is the original Google version, which no longer works. I have kept it to show how a search server is built.
 
 ## What you need
 
