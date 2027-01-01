@@ -45,5 +45,9 @@
         </nav>
       </div>
     </footer>
+    {% if jekyll.environment == 'production' %}
+    <!-- Cloudflare Web Analytics, on the live site only -->
+    <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "89ea256e5e6f41e0bbbe42880b0410b7"}'></script>
+    {% endif %}
   </body>
 </html>
