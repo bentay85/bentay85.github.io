@@ -179,3 +179,5 @@ To place the buttons on your home screen:
 One tap starts the fan and switches the lamp, even when the PC is off.
 
 There are two things to remember for later. If you pair the fan again, its token changes. If you remove the IR device from the Tuya app and add it back, its local key changes. In either case, copy the new value into `config.toml`.
+
+**Next:** I later replaced these scripts with [one Android app for the lights, fan, aircon and curtains]({{ '/2027/01/01/android-home-app.html' | relative_url }}).

@@ -23,6 +23,10 @@ cover-ai-video-call:
   height: 900
   width: 1600
   widths: [800, 1600]
+cover-android-home-app:
+  height: 900
+  width: 1600
+  widths: [800, 1600]
 cover-coloured-3d-print:
   height: 756
   width: 1344
@@ -115,6 +119,14 @@ hero:
   height: 756
   width: 1344
   widths: [800, 1344]
+home-control-app:
+  height: 1408
+  width: 1600
+  widths: [800, 1600]
+home-control-widget:
+  height: 900
+  width: 720
+  widths: [720]
 keychain-filament-guide:
   height: 904
   width: 1600
